@@ -1,0 +1,482 @@
+@import url('https://fonts.googleapis.com/css2?family=Jersey+10&display=swap');
+body {
+    font-family: 'Jersey 10';
+    margin: 0;
+    background-image: url("backdrop.jpg");
+    background-attachment: fixed;
+    background-color: #01002b25;
+    text-shadow: 0 0 2px #020014;
+    color: aliceblue;
+    scroll-behavior: smooth;
+}
+header{
+  position: fixed;
+  top: 0;
+  left: 00;
+  right: 10;
+  width: 98%;
+  padding: 10px 20px;
+  background: transparent;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  background-color: #0101158b;
+}
+.logo {
+    font-size: 50px;
+    color: aliceblue;
+    text-decoration: none;
+    font-weight: 600;
+    transition: .3s;
+}
+nav a{
+    font-size: 40px;
+    color: aliceblue;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 10px;
+    transition: .3s;
+}
+nav a:hover,
+.logo:hover,
+nav a.active{
+    color: aqua;
+}
+
+/*HOME*/
+.introduction{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+
+.introduction .content{
+    left: 50%;
+    width: 50vh;
+    position: absolute;
+    text-shadow: -1px 1px 0 #020014, 1px 1px 0 #020014, 1px -1px 0 #020014, -1px -1px 0 #020014;
+}
+.introduction .content h1{
+    font-size: 60px;
+    font-weight: 700;
+    line-height: .8;
+    text-shadow: -1px 1px 0 #020014, 1px 1px 0 #020014, 1px -1px 0 #020014, -1px -1px 0 #020014;
+}
+span{
+    color: rgb(0, 217, 255);
+    text-shadow: -1px 1px 1px #0101158b, 1px 1px 1px #0101158b, 1px -1px 1px #0101158b, -1px -1px 1px #0101158b;
+}
+.introduction .content h3{
+    font-size: 25px;
+    margin-bottom: 16px;
+    font-weight: 700;
+}
+.introduction .content p{
+    font-size: 15px;
+    text-indent: 20px;
+    text-align: justify;
+}
+.introduction .centerpic{
+    height: 80vh;
+    margin-top: 8vh;
+    margin-left:  0vh;
+    position: relative;
+    filter: brightness(.7);
+}
+.introduction .centerpic img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius:  20px;
+    box-shadow: 0 0 10px 5px #0101158b;
+} 
+@property --angle{
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+/*.introduction .layer{
+   content: '';
+    position: absolute;
+    height: 100%;
+    width: 100%;
+   background-image: linear-gradient( to right, transparent 35%, white 100%);
+   top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+   border-radius: 20px ;
+}*/
+.introduction .centerpic::after,
+.introduction .centerpic::before{
+    content: '';
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-image: conic-gradient(from var(--angle),transparent 70%, white 75%,rgb(0, 217, 255) 100%);
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: -1;
+    padding: 20px;
+    border-radius: 20px ;
+   filter: brightness(1.5);
+    box-shadow: conic-gradient(from var(--angle),transparent 70%, white 75%,rgb(0, 217, 255) 100%);
+    animation: 4s spin linear infinite;
+}
+.introduction .centerpic::before{
+    filter: blur(.25rem);
+    opacity: 1;
+}
+@keyframes spin{
+    from{
+        --angle: 0deg;
+    }
+    to{
+        --angle: 360deg;
+    }
+}
+.introduction .content p{
+    max-width: 300px;
+}
+.introduction .content .text span{
+    position: relative;
+}
+.introduction .content .text span::before{
+    content: "Student";
+    animation: words 40s infinite;
+}
+.introduction .content .text span::after{
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-left: 3px solid #020014;
+    right: -8;
+    animation: cursor 0.65s infinite;
+}
+@keyframes cursor {
+    to{
+        border-left: 3px solid rgb(0, 187, 255);
+    }
+}
+@keyframes words {
+    0%, 10%{content: "Student";}
+    11%, 20%{content: "Weirdo";}
+    21%, 30%{content: "Teammate";}
+    31%, 40%{content: "Fan, a big fan";}
+    41%, 50%{content: "Teacher";}
+    51%, 60%{content: "Friend";}
+    61%, 70%{content: "Good Boy";}
+    71%, 80%{content: "Programmer";}
+    81%, 90%{content: "Drawerist";}
+    91%, 100%{content: "Chainsaw Dude";}
+    
+}
+
+/*SKILLS*/
+.banner{
+    width: 100%;
+    height: 100vh;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+}
+.banner .slider{
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    top: 33%;
+    left: calc(50% - 100px);
+    transform-style: preserve-3d;
+    transform: perspective(2000px);
+    animation: autoRun 50s linear infinite;
+    z-index: 2;
+}
+@keyframes autoRun {
+    from{
+        transform: perspective(1500px) rotateX(-8deg) rotateY(30deg);}
+    to{ transform: perspective(1500px) rotateX(-10deg) rotateY(370deg);}
+}
+
+.banner .slider .item{
+    position: absolute;
+    inset: 0 0 0 0;
+    transform: 
+        rotateY(calc( (var(--position) ) * (360 / var(--quantity)) * 1deg))
+        translateZ(550px);
+}
+.banner .slider .item img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(.8);
+}
+.banner .slider .item h1{
+   position: absolute;
+   top: 50%;
+   left: 50%;
+   translate: -50% -50%;
+   text-shadow: -1px 1px 0 #020014, 1px 1px 0 #020014, 1px -1px 0 #020014, -1px -1px 0 #020014;
+   
+}
+.banner .slider .item h1:hover{
+    color: rgb(0, 217, 255);
+    text-shadow: -1px 1px 1px #0101158b, 1px 1px 1px #0101158b, 1px -1px 1px #0101158b, -1px -1px 1px #0101158b;
+}
+.banner .slider .item img:hover{
+    filter: brightness(1.5);
+}
+.banner .model{
+    background-image: url(pic.png);
+    width: 100%;
+    height: 120vh;
+    position: relative;
+    bottom: -15vh;
+    left: 0;
+    background-size: auto 100%;
+    background-repeat: no-repeat;
+    filter: brightness(.7);
+    background-position: top center;
+    z-index: 1;
+}
+.banner .ball{
+   position: relative;
+   height: 20px;
+   width: 20px;
+   color: rgb(0, 217, 255);
+   z-index: 2;
+}
+
+/*HOBBIES*/
+.slider{
+    height: 100vh;
+    margin-top: -50px;
+    position: relative;
+}
+.slider .list .item{
+    position: absolute;
+    inset: 0 0 0 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: .75s;
+}
+.slider .list .item img{
+    width:  100%;
+    height: 150%;
+    object-fit: cover;
+    opacity: .83;
+}
+.slider .list .item::after{
+    content: '';
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    background-image: linear-gradient(
+        to top, #020014 10%, transparent
+    );
+}
+.slider .list .item .content{
+    position: absolute;
+    left: 10%;
+    top: 30%;
+    width: 500px;
+    max-width: 60%;
+    z-index: 1;
+    text-shadow: #020014;
+}
+.slider .list .item .content h1{
+    font-size: 60px;
+    margin: 0;
+    letter-spacing: 2px;
+} 
+.slider .list .item .content p:nth-child(3){
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 10px;
+}
+.slider .list .item .content h2{
+    font-size: 40px;
+    margin: 0;
+}
+.slider .list .item .content p:nth-child(2){
+    font-size: 15px;
+    letter-spacing: 1px ;
+    text-indent: 20px;
+}
+.slider .list .item.active{
+    opacity: 1;
+    z-index: 10;
+}
+@keyframes showContent {
+    to{
+        transform: translateY(0);
+        filter: blur(0);
+        opacity: 1;
+    }
+}
+.slider .list .item.active h1,
+.slider .list .item.active p:nth-child(3),
+.slider .list .item.active h2,
+.slider .list .item.active p:nth-child(2){
+    transform: translateY(30px);
+    filter: blur(20px);
+    opacity: 0;
+    animation:showContent .5s .7s ease-in-out 1 forwards; 
+}
+.slider .list .item.active h2,
+.slider .list .item.active p:nth-child(3){
+    animation-duration: 1.3s;
+}
+.thumbnail{
+    position: absolute;
+    bottom: 20px;
+    z-index: 11;
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    height: 220px;
+    padding: 0  50px;
+    box-sizing: border-box;
+    overflow: auto;
+}
+.thumbnail::-webkit-scrollbar{
+    width: 0;
+}
+.thumbnail .item{
+    width: 150px;
+    height: 190px;
+    filter: brightness(.5);
+    transition: .5s;
+    flex-shrink: 0;
+}
+.thumbnail .item img{
+    width:100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.thumbnail .item.active:hover,
+.thumbnail .item.active{
+    width:180px;
+    height: 210px;
+    filter: brightness(1);
+}
+.thumbnail .item:hover{
+    width:160px;
+    height: 205px;
+    filter: brightness(.8);
+}
+.thumbnail .item .content{
+    position: absolute;
+    inset: auto 10px 10px 10px;
+}
+.thumbnail .item .content h4{
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+@media screen and (max-width:678px) {
+    .thumbnail{
+        justify-content: start;
+    }
+    .slider .list .item .content h2{
+        font-size: 60px;
+    }
+}
+
+/*ACTIVITIES*/
+.examples{
+   margin-top: 20vh;
+   margin-left: 10vh
+}
+.examples img{
+   width: 20vh;
+   height: 20vh;
+   object-fit: cover;
+}
+.examples table,
+.examples th,
+.examples td {
+            border: 1px solid white;
+            border-collapse: collapse;
+            padding: 6px;
+        }
+.examples .cssh1{
+    color: blue;
+}
+.examples .csstable table{
+    border: 10px solid white ;
+}
+.examples .csstable img{
+    height: 100px;
+    width: 100px;
+    object-fit: covers;
+}
+.examples form{
+   width: 400px
+}
+
+/*ABOUT ME*/
+.aboutme {
+    margin-top: 10vh;
+    height: 89vh;
+    width: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+.aboutme .content{
+    width: 80vh;
+    height: 100%;
+    position: relative;
+    left: 75vh;
+    top: 7vh;
+}
+.aboutme .content h3{
+    font-size: 60px;
+    font-weight: 700;
+    line-height: .8;
+    letter-spacing: 2px;
+    text-shadow: 0 0 1px black;
+}
+.aboutme .content h4{
+    font-size: 40px;
+    font-weight: 700;
+    line-height: .8;
+    letter-spacing: 2px;
+    text-shadow: 0 0 1px black;
+}
+.aboutme .content h5{
+    font-size: 30px;
+    font-weight: 700;
+    line-height: .8;
+    letter-spacing: 2px;
+    text-shadow: 0 0 1px black;
+}
+.aboutme .content p{
+    font-size: 25px;
+    font-weight: 700;
+    text-indent: 40px;
+    text-align: justify;
+    line-height: .8;
+    letter-spacing: 2px;
+    text-shadow: 0 0 2px black;
+}
+.aboutme .profilepic{
+    height: 70vh;
+    max-width: 100%;
+    object-fit: cover;
+    left: 15%;
+    top: 15%;
+    position: absolute;
+    background-color: #02001457;
+    box-shadow: 0 0 20px rgba(245, 245, 245, 0.552);
+    border-radius: 10%;
+
+}
